@@ -1,0 +1,236 @@
+/* Custom Properties and Reset */
+:root {
+    --color-pink-soft: #ffebee; /* Very light pink/cream */
+    --color-purple-soft: #e3f2fd; /* Very light blue/purple */
+    --color-pink-accent: #f8bbd0; /* Soft pink */
+    --color-purple-accent: #b39ddb; /* Soft purple */
+    --color-text: #5d4037; /* Warm dark brown for text */
+    --color-shadow: rgba(179, 157, 219, 0.3); /* Soft shadow */
+    --font-primary: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-pink-soft);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+
+/* Background Decorations (Stars/Hearts feel) */
+.background-decor {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(50px);
+    z-index: -1;
+}
+
+.top-left {
+    top: -50px;
+    left: -50px;
+    background: var(--color-purple-accent);
+}
+
+.bottom-right {
+    bottom: -50px;
+    right: -50px;
+    background: var(--color-pink-accent);
+}
+
+
+
+
+/* 2. Main Message Section */
+.messages-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto 60px;
+}
+
+.message-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--color-shadow);
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 400;
+    flex: 1 1 200px; /* Responsive size */
+    min-width: 250px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid var(--color-pink-accent);
+}
+
+.message-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(179, 157, 219, 0.5);
+}
+
+/* 3. Special Message Section */
+.special-message {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: var(--color-pink-accent);
+    margin-bottom: 60px;
+    border-top: 1px solid white;
+    border-bottom: 1px solid white;
+}
+
+.heart-container {
+    max-width: 600px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--color-shadow);
+}
+
+.heart-icon {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: pulse 1.5s infinite alternate; /* Heart Animation */
+}
+
+.special-text {
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
+    font-weight: 600;
+    color: #880e4f; /* Deep pink/magenta */
+}
+
+/* 4. Interactive Button */
+.interactive-section {
+    text-align: center;
+    padding-bottom: 80px;
+}
+
+.elegant-button {
+    background-color: var(--color-purple-accent);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.elegant-button:hover {
+    background-color: #9575cd; /* Slightly darker purple */
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hidden-message {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #4a148c;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 5. Footer */
+footer {
+    margin-top: auto; /* Push footer to the bottom */
+    text-align: center;
+    padding: 20px;
+    background-color: var(--color-purple-soft);
+    font-size: 0.9rem;
+    color: #795548;
+}
+
+/* --- Animations --- */
+
+/* Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* Applying Animations */
+.fade-in, .slide-up, .zoom-in {
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.fade-in {
+    animation: fadeIn 1.5s ease-out;
+}
+
+.slide-up {
+    animation: slideUp 1.2s ease-out;
+}
+
+.zoom-in {
+    animation: zoomIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.fade-in, .slide-up, .zoom-in {
+    opacity: 0;
+    /* ENG MUHIMI: Animatsiya tugagandan so'ng, oxirgi holatni saqlab qoladi */
+    animation-fill-mode: forwards;
+}
+
+
+/* Responsive adjustments for mobile */
+@media (max-width: 600px) {
+    .hero {
+        padding: 60px 15px;
+    }
+    .messages-section {
+        padding: 10px;
+    }
+    .message-card {
+        min-width: 90%;
+    }
+    .heart-icon {
+        font-size: 2.5rem;
+    }
+}
+
+
+
+
+
+
